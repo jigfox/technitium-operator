@@ -1,6 +1,6 @@
 [tools]
 go = "1.26.1"
-"aqua:golangci/golangci-lint" = "2.12.2"
+"aqua:golangci/golangci-lint" = "2.15.0"
 "aqua:kubernetes-sigs/kubebuilder" = "4.16.0"
 "aqua:orhun/git-cliff" = "2.14.2"
 "aqua:rhysd/actionlint" = "1.7.12"
