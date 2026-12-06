@@ -274,6 +274,7 @@ defines the tasks (there is no Makefile). `mise install` once, then:
 mise run test               # generate, manifests, fmt, vet, then unit tests + envtest
 mise run test-integration   # against a real Technitium container, needs Docker
 mise run lint               # golangci-lint with the logcheck plugin; lint:fix to autofix
+hk check --all              # every check of the CI lint job (hk.pkl)
 mise run manifests          # CRDs and RBAC, after changing api/ or RBAC markers
 mise run generate           # DeepCopy methods
 mise run build              # bin/manager
@@ -331,18 +332,20 @@ pre-release `v<next version>-pr.<PR number>.<run number>` on every push to the
 branch: image tag and GitHub pre-release, never `:latest`. When the PR is
 closed its pre-releases and tags are deleted (the images stay).
 
-`mise install` also installs git hooks with lefthook (`lefthook.yml`): every
-commit message is checked on commit and every commit since `origin/main` on
-push, with the same rules as CI.
+`mise install` also installs the git hooks, defined with [hk](https://hk.jdx.dev)
+in `hk.pkl` (by hand: `hk install --mise`): pre-commit runs the linters and
+whitespace fixes plus a staged secret scan, commit-msg checks every message
+(Conventional Commit type, header at most 89 and description at most 72
+characters) and pre-push every commit since `origin/main`, with the same rules
+as CI. `hk check --all` reproduces CI's lint job, `hk fix` applies the
+whitespace and formatting fixes.
 
 The same logic runs locally (git-cliff, configured in `cliff.toml`):
 
 ```sh
 mise run release:next             # next version, empty if nothing is releasable (--or-patch: at least a patch)
 mise run release:notes -- 0.3.0   # release notes of the unreleased commits
-mise run commits:check            # all commits in origin/main..HEAD conventional? (optional base branch argument)
-mise run commits:check-msg <file> # one commit message (lefthook commit-msg hook)
-mise run lint:workflows           # actionlint and zizmor
+mise run commits:check            # all commits in origin/main..HEAD pass the hk commit-msg checks? (optional base branch argument)
 ```
 
 ## License

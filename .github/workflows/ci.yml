@@ -11,6 +11,10 @@ on:
 permissions: {}
 
 jobs:
+  # Every check is a step of hk.pkl, the same ones the git hooks run locally:
+  # Go formatting and module tidiness, golangci-lint with the logcheck plugin,
+  # workflow linters, the secret scan over the whole history and the renovate
+  # config. The tools come from mise.toml, pinned.
   lint:
     name: Lint
     runs-on: ubuntu-latest
@@ -19,9 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # gitleaks scans the history
           persist-credentials: false
       - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
-      - run: mise run lint
+      - run: hk check --all --profile ci
 
   test:
     name: Unit and envtest

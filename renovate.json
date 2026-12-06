@@ -1,12 +1,26 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommits"],
-  "enabledManagers": ["gomod", "github-actions", "dockerfile", "mise"],
+  "enabledManagers": ["gomod", "github-actions", "dockerfile", "mise", "custom.regex"],
   "timezone": "Europe/Berlin",
   "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
   "platformAutomerge": false,
   "postUpdateOptions": ["gomodTidy"],
+  "customManagers": [
+    {
+      "description": "hk Pkl package URLs in hk.pkl (once as the release tag, once as the package version); the mise pin is grouped with them below",
+      "customType": "regex",
+      "managerFilePatterns": ["/^hk\\.pkl$/"],
+      "matchStrings": [
+        "releases/download/v(?<currentValue>[0-9][^/]*)/",
+        "/hk@(?<currentValue>[0-9][^#]*)#"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "jdx/hk",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ],
   "packageRules": [
     {
       "description": "automerge minor, patch and digest once every status check is green; majors are always reviewed",
@@ -28,6 +42,13 @@
     {
       "description": "CI and tooling never release: chore = no release",
       "matchManagers": ["github-actions", "mise"],
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "deps"
+    },
+    {
+      "description": "the hk pin in mise.toml and the Pkl URLs in hk.pkl move together; tooling, so never a release",
+      "matchPackageNames": ["jdx/hk", "hk"],
+      "groupName": "hk",
       "semanticCommitType": "chore",
       "semanticCommitScope": "deps"
     }
