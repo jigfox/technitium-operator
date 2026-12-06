@@ -19,6 +19,15 @@
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "jdx/hk",
       "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "the golangci-lint version `golangci-lint custom` builds from (.custom-gcl.yml); grouped with the mise pin below",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.custom-gcl\\.yml$/"],
+      "matchStrings": ["(?m)^version: v(?<currentValue>\\S+)$"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "golangci/golangci-lint",
+      "extractVersionTemplate": "^v(?<version>.+)$"
     }
   ],
   "packageRules": [
@@ -42,6 +51,13 @@
     {
       "description": "CI and tooling never release: chore = no release",
       "matchManagers": ["github-actions", "mise"],
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "deps"
+    },
+    {
+      "description": "the mise pin and .custom-gcl.yml move together: the lint task runs the custom build, so a mise-only bump changes nothing and the old build cannot read newer Go releases; tooling, so never a release",
+      "matchDepNames": ["aqua:golangci/golangci-lint", "golangci/golangci-lint"],
+      "groupName": "golangci-lint",
       "semanticCommitType": "chore",
       "semanticCommitScope": "deps"
     },
