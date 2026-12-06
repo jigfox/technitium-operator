@@ -1,18 +1,32 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommits"],
   "enabledManagers": ["gomod", "github-actions", "dockerfile", "mise"],
-  "semanticCommits": "enabled",
-  "semanticCommitType": "chore",
+  "timezone": "Europe/Berlin",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "platformAutomerge": false,
+  "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
-      "description": "Go modules and the base image end up in the shipped binary and image: they release (fix = patch)",
+      "description": "automerge minor, patch and digest once every status check is green; majors are always reviewed",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "automerged updates wait 3 days, so a broken or compromised upstream release is not merged minutes after publication; digests are left out because most carry no release timestamp, and timestamp-optional keeps updates without one from being held forever",
+      "matchUpdateTypes": ["minor", "patch"],
+      "minimumReleaseAge": "3 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Go modules and the base images end up in the shipped binary and image, so they release: fix = patch",
       "matchManagers": ["gomod", "dockerfile"],
       "semanticCommitType": "fix",
       "semanticCommitScope": "deps"
     },
     {
-      "description": "CI and tooling never release (chore = no release)",
+      "description": "CI and tooling never release: chore = no release",
       "matchManagers": ["github-actions", "mise"],
       "semanticCommitType": "chore",
       "semanticCommitScope": "deps"
