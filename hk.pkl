@@ -2,8 +2,8 @@
 // (`hk install --mise`) and by CI (`hk check --all --profile ci`).
 // Tools are pinned in mise.toml; keep the version in both URLs equal to the
 // `hk` pin there (Renovate bumps them together).
-amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Builtins.pkl"
 
 // Hygiene and linters, shared by pre-commit and `hk check`.
 local linters = new Mapping<String, Config.Step> {
