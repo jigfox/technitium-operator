@@ -69,14 +69,9 @@
       "semanticCommitScope": "deps"
     },
     {
-      "description": "the Kubernetes libraries (one release train, the staging repos) and controller-runtime move together: each controller-runtime minor is built against exactly one k8s.io minor, and a k8s.io bump alone breaks its fake client and envtest (0.38 moved to structured-merge-diff/v7 while controller-runtime 0.25 is on v6)",
+      "description": "the Kubernetes libraries (one release train, the staging repos) and controller-runtime move together: each controller-runtime minor is built against exactly one k8s.io minor, and a k8s.io bump alone breaks its fake client and envtest (0.38 moved to structured-merge-diff/v7 while controller-runtime 0.25 is on v6); until controller-runtime catches up the group PR stays red and is not automerged, then it picks up the new controller-runtime and goes green",
       "matchPackageNames": ["k8s.io/**", "sigs.k8s.io/controller-runtime", "!k8s.io/klog/**", "!k8s.io/kube-openapi", "!k8s.io/utils"],
       "groupName": "kubernetes"
-    },
-    {
-      "description": "hold the k8s.io libraries at the minor controller-runtime supports (0.25 = k8s.io 0.37); raise this in the same change as the controller-runtime minor that requires the next one (its go.mod pulls k8s.io up anyway)",
-      "matchPackageNames": ["k8s.io/**", "!k8s.io/klog/**", "!k8s.io/kube-openapi", "!k8s.io/utils"],
-      "allowedVersions": "<0.38.0"
     }
   ]
 }
